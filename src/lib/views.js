@@ -690,7 +690,7 @@ export function multiTestView(s) {
       <div class="form-field"><label for="multitest-script-file">脚本 JSON</label>
         <label class="dropzone" for="multitest-script-file"><input class="sr-only" type="file" id="multitest-script-file" accept=".json,application/json" data-multitest-file /><b>点击选择脚本 JSON</b><span>支持装修脚本 JSON</span></label>
         <p class="field-hint">上传装修脚本 JSON（控制台第一步上传的文件）；${t.scriptFileName ? `已选：${esc(t.scriptFileName)}` : '未选文件（可不传，只填播放列表也能创建）。'}</p></div>
-      <div class="form-field"><label for="multitest-materials">播放列表素材 ID（每行一个）</label><textarea class="editor" id="multitest-materials" data-bind="multitest.materialIds" rows="3" placeholder="mat_xxx&#10;mat_yyy">${esc(t.materialIds || '')}</textarea>
+      <div class="form-field"><label for="multitest-materials">播放列表素材 ID（每行一个）</label><textarea class="editor" id="multitest-materials" data-bind="multitest.materialIds" data-live rows="3" placeholder="mat_xxx&#10;mat_yyy">${esc(t.materialIds || '')}</textarea>
         <p class="field-hint">装修任务产出的 materialId，素材状态须为 FINISHED 才能用来创建直播。</p></div>
       <div class="form-field"><label for="multitest-rtmp">推流 RTMP 地址（可选）</label><input class="input" id="multitest-rtmp" data-bind="multitest.rtmpUrl" value="${esc(t.rtmpUrl || '')}" placeholder="rtmp://…" /></div>
       <div class="form-field"><label for="multitest-callback">回调地址 callbackUrl（可选）</label><input class="input" id="multitest-callback" data-bind="multitest.callbackUrl" value="${esc(t.callbackUrl || '')}" placeholder="https://…/callback" />

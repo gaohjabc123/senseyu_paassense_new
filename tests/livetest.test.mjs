@@ -360,6 +360,7 @@ test('视图：视频互动直播测试按钮按控制台原样禁用——未�
   assert.match(empty, /data-action="multitest-start"[^>]*disabled/, '未创建会话时「开始直播」须禁用');
   const withMaterials = multiTestView(multiState({ materialIds: 'mat_1' }));
   assert.doesNotMatch(withMaterials, /data-action="multitest-create"[^>]*disabled/, '填了素材 ID 后「开始创建」须可用');
+  assert.match(withMaterials, /id="multitest-materials"[^>]*data-live/, '素材 ID 输入框须带 data-live：边输边重渲染，否则按钮一直禁用（2026-12-04 实测）');
   assert.match(withMaterials, /data-action="multitest-start"[^>]*disabled/, '有素材但未创建会话时「开始直播」仍须禁用');
 });
 
