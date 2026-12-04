@@ -340,7 +340,12 @@ test('视频互动直播创建：素材 id 按逗号/换行拆分，脚本放 pa
     rtmpUrl: 'rtmp://push.invalid/live', callbackUrl: 'https://cdn.invalid/cb',
   });
   assert.equal(b.name, '产品发布会');
-  assert.deepEqual(b.playMaterials, ['mat_1', 'mat_2', 'mat_3', 'mat_4']);
+  assert.deepEqual(b.playMaterials, [
+    { materialId: 'mat_1', sourceType: 'MULTI_VIDEO_DECORATION' },
+    { materialId: 'mat_2', sourceType: 'MULTI_VIDEO_DECORATION' },
+    { materialId: 'mat_3', sourceType: 'MULTI_VIDEO_DECORATION' },
+    { materialId: 'mat_4', sourceType: 'MULTI_VIDEO_DECORATION' },
+  ]);
   assert.equal(typeof b.param, 'string', '脚本 JSON 按装修任务同款口径放进 param（JSON 串）');
   assert.equal(b.rtmpUrl, 'rtmp://push.invalid/live');
   assert.equal(b.callbackUrl, 'https://cdn.invalid/cb');

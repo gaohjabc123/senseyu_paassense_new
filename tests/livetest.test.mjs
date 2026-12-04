@@ -257,7 +257,10 @@ test('真实模式：视频互动直播创建→开播→接管入队→队列/�
   assert.equal(c.code, 0, c.message);
   assert.equal(c.data.sessionId, 'msess_test_1');
   const createReq = calls.find((x) => x.path === '/api/2dvh/v1/multi-video-live/channel/create');
-  assert.deepEqual(createReq.body.playMaterials, ['mat_1', 'mat_2']);
+  assert.deepEqual(createReq.body.playMaterials, [
+    { materialId: 'mat_1', sourceType: 'MULTI_VIDEO_DECORATION' },
+    { materialId: 'mat_2', sourceType: 'MULTI_VIDEO_DECORATION' },
+  ]);
   assert.equal(createReq.body.callbackUrl, 'https://cdn.invalid/cb');
   assert.equal((await s.post('/api/live/multi/start', { sessionId: 'msess_test_1' }, 'real')).data.ok, true);
   assert.equal((await s.post('/api/live/multi/heartbeat', { sessionId: 'msess_test_1' }, 'real')).data.ok, true);

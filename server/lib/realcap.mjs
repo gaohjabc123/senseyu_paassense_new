@@ -578,9 +578,12 @@ export function buildLiveCommandParam(p = {}) {
 export function buildMultiChannelCreateBody(p = {}) {
   const materialIds = String(p.materialIds || p.playMaterials || '').split(/[\r\n,，]+/).map((s) => s.trim()).filter(Boolean);
   if (!materialIds.length) throw fail('INVALID_INPUT', '请至少填一个播放列表素材 ID（装修任务产出的 materialId）。');
+  // 2026-12-02 厂商示例定型：playMaterials 须为对象数组，每项带 sourceType 字符串枚举
+  // "MULTI_VIDEO_DECORATION"（装修任务产出素材）。只发纯字符串 ID 时厂商报
+  // "请求参数为空或格式错误"；对象数组缺 sourceType 时报 "sourceType不能为空"。
   const body = {
     name: nonEmpty(p.name, '直播间名称').slice(0, 64),
-    playMaterials: materialIds,
+    playMaterials: materialIds.map((id) => ({ materialId: id, sourceType: 'MULTI_VIDEO_DECORATION' })),
   };
   const scriptJson = p.scriptJson ?? p.script;
   if (scriptJson !== undefined && String(scriptJson).trim()) {
